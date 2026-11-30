@@ -44,7 +44,7 @@ class TokenType(Enum):
     MODULO = auto()          # %
 
     # ---------- Operadores de comparación ----------
-    IGUAL_IGUAL = auto()     # ==
+    IGUAL = auto()           # ==
     DIFERENTE = auto()       # !=
     MENOR = auto()           # <
     MAYOR = auto()           # >
@@ -54,7 +54,7 @@ class TokenType(Enum):
     # ---------- Operadores lógicos ----------
     Y = auto()               # y
     O = auto()               # o
-    NO = auto()              # !
+    NOT = auto()             # !
 
     # ---------- Asignación ----------
     ASIGNACION = auto()      # =
@@ -74,6 +74,7 @@ class TokenType(Enum):
     CORCHETE_DER = auto()    # ]
 
     # ---------- Especiales ----------
+    NUEVA_LINEA = auto()
     COMENTARIO = auto()
     ERROR = auto()
     EOF = auto()

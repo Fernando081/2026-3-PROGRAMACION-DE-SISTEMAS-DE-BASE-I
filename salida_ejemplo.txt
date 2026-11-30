@@ -1,0 +1,97 @@
+--- INICIANDO ANÁLISIS LÉXICO ---
+Archivo: ejemplo.psc
+
+  1 | inicio
+  2 |     contador = 007;
+  3 |     precio = 3.14.15 @ 2;
+  4 | 	si (contador >= 10) entonces
+  5 | 		valor = 12abc # 3;
+  6 | 	fin_si
+  7 |     nombre_de_variable_excesivamente_largo_para_el_lenguaje = 1;
+  8 | 		escribir("Hola mundo);
+  9 | fin
+
+=== TOKENS GENERADOS ===
+[  1:1  ] INICIO          'inicio'
+[  2:5  ] ID              'contador'
+[  2:14 ] ASIGNACION      '='
+[  2:16 ] NUMERO          '007' -> 7
+[  2:19 ] PUNTO_COMA      ';'
+[  3:5  ] ID              'precio'
+[  3:12 ] ASIGNACION      '='
+[  3:24 ] NUMERO          '2' -> 2
+[  3:25 ] PUNTO_COMA      ';'
+[  4:2  ] SI              'si'
+[  4:5  ] PAREN_IZQ       '('
+[  4:6  ] ID              'contador'
+[  4:15 ] MAYOR_IGUAL     '>='
+[  4:18 ] NUMERO          '10' -> 10
+[  4:20 ] PAREN_DER       ')'
+[  4:22 ] ENTONCES        'entonces'
+[  5:3  ] ID              'valor'
+[  5:9  ] ASIGNACION      '='
+[  5:19 ] NUMERO          '3' -> 3
+[  5:20 ] PUNTO_COMA      ';'
+[  6:2  ] FIN_SI          'fin_si'
+[  7:5  ] ID              'nombre_de_variable_excesivamente_largo_para_el_lenguaje'
+[  7:61 ] ASIGNACION      '='
+[  7:63 ] NUMERO          '1' -> 1
+[  7:64 ] PUNTO_COMA      ';'
+[  8:3  ] ESCRIBIR        'escribir'
+[  8:11 ] PAREN_IZQ       '('
+[ 10:1  ] EOF             ''
+
+=== ERRORES Y ADVERTENCIAS (5 error(es), 2 advertencia(s)) ===
+
+⚠ advertencia[L006] (léxica): Número con ceros a la izquierda '007'
+ --> ejemplo.psc:2:16
+  |
+2 |     contador = 007;
+  |                ^~~
+  = sugerencia: Quita los ceros iniciales.
+
+✖ error[L003] (léxica): Número mal formado '3.14.15'
+ --> ejemplo.psc:3:14
+  |
+3 |     precio = 3.14.15 @ 2;
+  |              ^~~~~~~
+  = sugerencia: Un número solo puede contener dígitos y un punto decimal.
+
+✖ error[L001] (léxica): Carácter desconocido '@'
+ --> ejemplo.psc:3:22
+  |
+3 |     precio = 3.14.15 @ 2;
+  |                      ^
+  = sugerencia: Elimina el carácter o revisa que pertenezca al lenguaje.
+
+✖ error[L003] (léxica): Número mal formado '12abc'
+ --> ejemplo.psc:5:11
+  |
+5 | 		valor = 12abc # 3;
+  | 		        ^~~~~
+  = sugerencia: Un número solo puede contener dígitos y un punto decimal.
+
+✖ error[L001] (léxica): Carácter desconocido '#'
+ --> ejemplo.psc:5:17
+  |
+5 | 		valor = 12abc # 3;
+  | 		              ^
+  = sugerencia: Elimina el carácter o revisa que pertenezca al lenguaje.
+
+⚠ advertencia[L005] (léxica): Identificador demasiado largo (55 caracteres, máximo 31)
+ --> ejemplo.psc:7:5
+  |
+7 |     nombre_de_variable_excesivamente_largo_para_el_lenguaje = 1;
+  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  = sugerencia: Usa un nombre más corto.
+
+✖ error[L002] (léxica): Cadena sin terminar
+ --> ejemplo.psc:8:12
+  |
+8 | 		escribir("Hola mundo);
+  | 		         ^
+  = sugerencia: Agrega la comilla doble (") de cierre.
+
+Resumen: 35 tokens, 5 error(es), 2 advertencia(s)
+
+⚠ El análisis léxico encontró errores. La ejecución posterior se ha detenido.

@@ -13,10 +13,10 @@ ARITHMETIC_OPERATORS = frozenset({
     TokenType.DIVISION, TokenType.MODULO,
 })
 COMPARISON_OPERATORS = frozenset({
-    TokenType.IGUAL_IGUAL, TokenType.DIFERENTE, TokenType.MENOR,
+    TokenType.IGUAL, TokenType.DIFERENTE, TokenType.MENOR,
     TokenType.MAYOR, TokenType.MENOR_IGUAL, TokenType.MAYOR_IGUAL,
 })
-LOGICAL_OPERATORS = frozenset({TokenType.Y, TokenType.O, TokenType.NO})
+LOGICAL_OPERATORS = frozenset({TokenType.Y, TokenType.O, TokenType.NOT})
 DELIMITERS = frozenset({
     TokenType.DOS_PUNTOS, TokenType.COMA, TokenType.PUNTO, TokenType.PUNTO_COMA,
 })
@@ -48,7 +48,9 @@ class Token:
     column: int = 1
 
     def __str__(self) -> str:
-        return f"{self.type.name:<15} '{self.lexeme}' (línea {self.line}, col {self.column})"
+        lexema = self.lexeme.replace("\n", "\\n")
+        literal = f" -> {self.literal!r}" if self.literal is not None else ""
+        return f"[{self.line:>3}:{self.column:<3}] {self.type.name:<15} '{lexema}'{literal}"
 
     # ------------------------------------------------------------------
     # Métodos base
@@ -90,7 +92,7 @@ class Token:
         return self.type in COMPARISON_OPERATORS
 
     def is_equal(self) -> bool:
-        return self.matches(TokenType.IGUAL_IGUAL, "==")
+        return self.matches(TokenType.IGUAL, "==")
 
     def is_not_equal(self) -> bool:
         return self.matches(TokenType.DIFERENTE, "!=")
@@ -120,7 +122,7 @@ class Token:
         return self.matches(TokenType.O, "o")
 
     def is_not(self) -> bool:
-        return self.matches(TokenType.NO, "!")
+        return self.matches(TokenType.NOT, "!")
 
     def is_operator(self) -> bool:
         """Cualquier operador aritmético, de comparación o lógico."""
@@ -203,6 +205,9 @@ class Token:
 
     def is_eof(self) -> bool:
         return self.is_type(TokenType.EOF)
+
+    def is_newline(self) -> bool:
+        return self.is_type(TokenType.NUEVA_LINEA)
 
     def is_comment(self) -> bool:
         return self.is_type(TokenType.COMENTARIO)
